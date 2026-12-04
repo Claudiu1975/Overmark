@@ -2,6 +2,11 @@
 
 Each version stays available. A newer build does not remove older packages.
 
+## 1.7.2 Basic
+
+- Pressing Minimize while GPS tracking is on shows a short message: Overmark keeps checking speed in the background. Standby and Test stay quiet, because that alert is not running.
+- Version 1.7.2 (versionCode 21). Pro stays at 1.7.3 (versionCode 24).
+
 ## 1.7.3 Pro
 
 - The Google Play package is now `com.overmark.pro`. This is a new paid Play app. The older `com.overmark.app` listing stays as it is and is not used for this release.
