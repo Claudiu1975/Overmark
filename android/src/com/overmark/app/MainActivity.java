@@ -752,6 +752,12 @@ public class MainActivity extends Activity implements LocationListener {
 
     private void minimize() {
         if (tracking && !testMode) startKeepAlive();
+        // Basic only, and only when the location keep-alive actually starts.
+        // Standby, Test, and a missing location permission leave the service
+        // stopped, so those presses stay quiet.
+        if (!BuildConfig.PRO && tracking && !testMode && hasLocationPermission()) {
+            Toast.makeText(this, I18n.t("minimizeLive"), Toast.LENGTH_LONG).show();
+        }
         moveTaskToBack(true);
     }
 
