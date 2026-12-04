@@ -8,7 +8,7 @@ android {
 
     defaultConfig {
         applicationId 'com.overmark.app'
-        minSdk 26
+        minSdk 24
         targetSdk 36
         versionCode 24
         versionName '1.7.3'
@@ -28,8 +28,8 @@ android {
         basic {
             dimension "edition"
             applicationId "com.overmark.basic"
-            versionCode 21
-            versionName "1.7.2"
+            versionCode 22
+            versionName "1.7.2-android7"
             buildConfigField "boolean", "PRO", "false"
         }
         pro {

@@ -48,7 +48,6 @@ public final class FloatGauge {
     private FloatGauge() {}
 
     public static boolean canDraw(Context context) {
-        if (Build.VERSION.SDK_INT < 23) return true;
         return Settings.canDrawOverlays(context);
     }
 

@@ -436,11 +436,16 @@ public class MainActivity extends Activity implements LocationListener {
         cancelAlert();
     }
 
+    /** One short vibration. Android 7 has no amplitude control, so only the length is used there. */
+    private void buzz(long ms, int amplitude) {
+        if (vibrator == null || !vibrator.hasVibrator()) return;
+        if (Build.VERSION.SDK_INT >= 26) vibrator.vibrate(VibrationEffect.createOneShot(ms, amplitude));
+        else vibrator.vibrate(ms);
+    }
+
     private void playBeep() {
         if (sound != null) sound.beep();
-        if (vibrator != null && vibrator.hasVibrator()) {
-            vibrator.vibrate(VibrationEffect.createOneShot(18, 40));
-        }
+        buzz(18, 40);
     }
 
     private void startAlarm() {
@@ -450,9 +455,7 @@ public class MainActivity extends Activity implements LocationListener {
         flashOn = true;
         handler.removeCallbacks(flashTick);
         handler.post(flashTick);
-        if (vibrator != null && vibrator.hasVibrator()) {
-            vibrator.vibrate(VibrationEffect.createOneShot(160, VibrationEffect.DEFAULT_AMPLITUDE));
-        }
+        buzz(160, -1); /* VibrationEffect.DEFAULT_AMPLITUDE, inlined to avoid API 26 field */
     }
 
     private void stopAlarm() {
@@ -623,7 +626,11 @@ public class MainActivity extends Activity implements LocationListener {
         }
         int shown = Math.round(Pace.toDisplay(speedKmh, mph));
         String unit = mph ? "mph" : "km/h";
-        Notification note = new Notification.Builder(this, ALERT_CHANNEL)
+        Notification.Builder builder = Build.VERSION.SDK_INT >= 26
+                ? new Notification.Builder(this, ALERT_CHANNEL)
+                : new Notification.Builder(this);
+        if (Build.VERSION.SDK_INT < 26) builder.setPriority(Notification.PRIORITY_HIGH);
+        Notification note = builder
                 .setContentTitle(productName())
                 .setContentText(I18n.t("alertOver") + " · " + shown + " " + unit)
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)

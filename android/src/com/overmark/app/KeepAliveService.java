@@ -36,7 +36,11 @@ public class KeepAliveService extends Service {
                 channel.setDescription(I18n.t("privacyTitle"));
                 manager.createNotificationChannel(channel);
             }
-            Notification note = new Notification.Builder(this, CHANNEL)
+            Notification.Builder builder = Build.VERSION.SDK_INT >= 26
+                    ? new Notification.Builder(this, CHANNEL)
+                    : new Notification.Builder(this);
+            if (Build.VERSION.SDK_INT < 26) builder.setPriority(Notification.PRIORITY_LOW);
+            Notification note = builder
                     .setContentTitle(productName())
                     .setContentText(I18n.t("minimized"))
                     .setSmallIcon(android.R.drawable.ic_menu_mylocation)

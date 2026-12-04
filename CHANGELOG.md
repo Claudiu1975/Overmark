@@ -2,6 +2,15 @@
 
 Each version stays available. A newer build does not remove older packages.
 
+## 1.7.2-android7 Basic
+
+This branch (`android-7-support`) is a GitHub build of Basic for Android 7.0 and newer. It is not uploaded to Google Play. Main still ships Basic 1.7.2 (versionCode 21) with minSdk 26.
+
+- Runs on Android 7.0 and newer again (minSdk 24). The 1.7.x rebuild had required Android 8.
+- On Android 7 the alert and the keep-alive notice use the older notification settings, and the vibration uses length only.
+- Pressing Minimize while GPS tracking is on still shows the short message that Overmark keeps checking speed. Standby and Test stay quiet.
+- Version name 1.7.2-android7 (versionCode 22), so it installs over Play Basic 1.7.2 (21) without reusing that version name. A later Play Basic should use versionCode 23 or higher. Pro stays at 1.7.3 (versionCode 24).
+
 ## 1.7.2 Basic
 
 - Pressing Minimize while GPS tracking is on shows a short message: Overmark keeps checking speed in the background. Standby and Test stay quiet, because that alert is not running.

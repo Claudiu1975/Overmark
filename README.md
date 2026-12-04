@@ -14,6 +14,15 @@ The newest Basic package is [overmark-basic-1.7.1.apk](https://github.com/Claudi
 
 Pro is not published as a download. Compile it yourself from this source, or search the Google Play Store for Overmark Pro.
 
+## Android 7
+
+The `android-7-support` branch is Overmark Basic for Android 7.0 and newer (minSdk 24). That package is version 1.7.2-android7 (versionCode 22). It is meant as a GitHub build, not a Play Store upload. Pro on this branch stays 1.7.3 (versionCode 24).
+
+```bash
+cd android
+./gradlew assembleBasicRelease
+```
+
 ## Overmark Pro
 
 We made a better version with a floating gauge that can stay above your navigation app. Once set, our app runs in the background and lets you do your work. We work hard for the price of a coffee.
