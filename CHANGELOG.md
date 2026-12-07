@@ -5,6 +5,7 @@ Each version stays available. A newer build does not remove older packages.
 ## 1.7.2 Basic
 
 - Pressing Minimize while GPS tracking is on shows a short message: Overmark keeps checking speed in the background. Standby and Test stay quiet, because that alert is not running.
+- While GPS tracking is on, the ongoing notification says Overmark keeps checking your speed in the background, and tapping it reopens the app.
 - Version 1.7.2 (versionCode 21). Pro stays at 1.7.3 (versionCode 24).
 
 ## 1.7.3 Pro

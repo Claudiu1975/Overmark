@@ -4,6 +4,7 @@ import android.Manifest;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -36,11 +37,23 @@ public class KeepAliveService extends Service {
                 channel.setDescription(I18n.t("privacyTitle"));
                 manager.createNotificationChannel(channel);
             }
+            String running = I18n.t("minimizeLive");
+            Intent launch = new Intent(this, MainActivity.class);
+            launch.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            int pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= 23) {
+                pendingFlags |= PendingIntent.FLAG_IMMUTABLE;
+            }
+            PendingIntent open = PendingIntent.getActivity(this, 0, launch, pendingFlags);
             Notification note = new Notification.Builder(this, CHANNEL)
                     .setContentTitle(productName())
-                    .setContentText(I18n.t("minimized"))
+                    .setContentText(running)
+                    .setStyle(new Notification.BigTextStyle().bigText(running))
                     .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+                    .setContentIntent(open)
                     .setOngoing(true)
+                    .setOnlyAlertOnce(true)
+                    .setVisibility(Notification.VISIBILITY_PUBLIC)
                     .build();
             if (Build.VERSION.SDK_INT >= 29) {
                 startForeground(NOTE_ID, note, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
