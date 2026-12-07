@@ -1,5 +1,7 @@
 # Overmark
 
+> 🎉 **News: Overmark Pro is now on Google Play!** The floating speed gauge that stays on top of your navigation app is just one tap away. [Get Overmark Pro on Google Play](https://play.google.com/store/apps/details?id=com.overmark.pro) 🚀
+
 Overmark watches the speed of this device. While you stay over a limit you choose, a short beep marks every second. After 45 seconds an alarm sounds and the speed flashes red. Drop under the limit and the count starts over.
 
 The limit starts at 90 km/h and moves in steps of 0.5 km/h. The app opens directly in the language of the device. The language list is not the first screen. A language you choose yourself stays on that device. Only the language and the speed limit are kept. Exit clears temporary files. No account, no analytics, nothing is sent.
